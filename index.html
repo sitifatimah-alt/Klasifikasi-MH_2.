@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengapa Makhluk Hidup Dikelompokkan? | Media Pembelajaran Interaktif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar & animasi halus */
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-sky-100/70 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-sky-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-brand-600 text-white p-2 rounded-xl shadow-sm">
+                        <i class="fa-solid fa-leaf text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-slate-900 leading-tight text-sm sm:text-base">BioKlasifikasi</h1>
+                        <p class="text-[11px] font-medium text-sky-800 leading-tight">Penyusun: Siti Fatimah, S.Pd Guru IPA MTsN 1 Kota Malang</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-1 bg-slate-100 p-1 rounded-xl">
+                    <button type="button" data-target="pendahuluan" onclick="switchTab('pendahuluan')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-brand-700 shadow-sm transition-all">Pendahuluan</button>
+                    <button type="button" data-target="materi" onclick="switchTab('materi')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Materi Pokok</button>
+                    <button type="button" data-target="lab" onclick="switchTab('lab')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Lab Interaktif</button>
+                    <button type="button" data-target="kuis" onclick="switchTab('kuis')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Kuis Cepat</button>
+                    <button type="button" data-target="hots" onclick="switchTab('hots')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Latihan HOTS (20)</button>
+                </nav>
+
+                <!-- Tombol Unduh Ringkasan -->
+                <button type="button" onclick="downloadRingkasan()" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition-all active:scale-95">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden sm:inline">Unduh Materi</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mobile -->
+            <div class="flex md:hidden items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-100 text-xs">
+                <button type="button" data-target="pendahuluan" onclick="switchTab('pendahuluan')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg font-semibold bg-brand-600 text-white">Pendahuluan</button>
+                <button type="button" data-target="materi" onclick="switchTab('materi')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600">Materi</button>
+                <button type="button" data-target="lab" onclick="switchTab('lab')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600">Lab</button>
+                <button type="button" data-target="kuis" onclick="switchTab('kuis')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600">Kuis</button>
+                <button type="button" data-target="hots" onclick="switchTab('hots')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600">HOTS (20)</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- ==================== 1. PENDAHULUAN ==================== -->
+        <section id="pendahuluan" class="tab-content active space-y-8">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-teal-700 text-white p-6 sm:p-10 shadow-lg">
+                <div class="max-w-3xl space-y-4 relative z-10">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm">
+                        <i class="fa-solid fa-seedling"></i> IPA SMP/MTs Kelas VII • Bab Karakteristik & Klasifikasi
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Mengapa Makhluk Hidup Dikelompokkan?
+                    </h2>
+                    <p class="text-brand-50 text-sm sm:text-base leading-relaxed">
+                        Bayangkan jutaan jenis makhluk hidup—dari bakteri mikroskopis hingga paus raksasa, dari lumut hingga pohon berbunga—bercampur tanpa aturan. Klasifikasi membantu para ilmuwan mempelajari keanekaragaman hayati secara sistematis, teratur, dan konsisten.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button type="button" onclick="switchTab('materi')" class="bg-white text-emerald-800 hover:bg-brand-50 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition-all">
+                            Mulai Belajar
+                        </button>
+                        <button type="button" onclick="switchTab('hots')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square"></i> Mulai Latihan 20 Soal
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tujuan Pembelajaran & Peta Konsep -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye text-brand-600"></i> Tujuan Pembelajaran
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                            <span>Membedakan makhluk hidup dengan benda mati berdasarkan karakteristik kehidupan.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                            <span>Menjelaskan alasan dan tujuan para ilmuwan mengelompokkan (mengklasifikasikan) makhluk hidup.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                            <span>Menggunakan <strong>kunci dikotomi</strong> dan <strong>kunci determinasi format tabel</strong> untuk mengidentifikasi makhluk hidup.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                            <span>Mengidentifikasi urutan takson, aturan <em>Binomial Nomenklatur</em>, serta karakteristik 5 Kingdom.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-diagram-project text-sky-600"></i> Peta Konsep: Mengapa Makhluk Hidup Dikelompokkan?
+                    </h3>
+                    <div class="bg-sky-50/70 rounded-xl p-4 border border-sky-200 space-y-3 text-xs sm:text-sm">
+                        <div class="text-center font-bold bg-brand-600 text-white py-2 px-4 rounded-lg shadow-sm">
+                            Keanekaragaman Makhluk Hidup
+                        </div>
+                        <div class="text-center text-sky-700 font-bold"><i class="fa-solid fa-arrow-down"></i></div>
+                        <div class="grid grid-cols-2 gap-3 text-center">
+                            <div class="bg-white p-3 rounded-lg border border-sky-200 shadow-sm">
+                                <div class="font-bold text-slate-900">Karakteristik</div>
+                                <div class="text-[11px] text-slate-500 mt-1">Bergerak, Tumbuh, Reproduksi, Iritabilitas, Energi, Bernapas, Ekskresi, Sel</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-sky-200 shadow-sm">
+                                <div class="font-bold text-slate-900">Klasifikasi (Taksonomi)</div>
+                                <div class="text-[11px] text-slate-500 mt-1">Berdasarkan persamaan & perbedaan ciri ke dalam Takson</div>
+                            </div>
+                        </div>
+                        <div class="text-center text-sky-700 font-bold"><i class="fa-solid fa-arrow-down"></i></div>
+                        <div class="grid grid-cols-2 gap-3 text-center">
+                            <div class="bg-amber-50 p-2.5 rounded-lg border border-amber-200 font-semibold text-amber-900 text-xs">
+                                Kunci Dikotomi & Tabel Determinasi
+                            </div>
+                            <div class="bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-semibold text-emerald-900 text-xs">
+                                Sistem 5 Kingdom & Binomial Nomenklatur
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. MATERI POKOK ==================== -->
+        <section id="materi" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Materi Pokok: Klasifikasi Makhluk Hidup</h2>
+                        <p class="text-sm text-slate-500">Rangkuman IPA Kelas VII Kurikulum Merdeka (Edisi Revisi)</p>
+                    </div>
+                    <button type="button" onclick="downloadRingkasan()" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all">
+                        <i class="fa-solid fa-file-arrow-down"></i> Unduh Ringkasan (.txt)
+                    </button>
+                </div>
+
+                <!-- Tujuan Klasifikasi -->
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-2">
+                    <h3 class="font-bold text-emerald-900 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-emerald-600"></i> Tujuan Klasifikasi Makhluk Hidup
+                    </h3>
+                    <p class="text-sm text-emerald-950 leading-relaxed">
+                        Seperti rak barang di minimarket atau buku di perpustakaan, <strong>klasifikasi</strong> bertujuan untuk menyederhanakan objek makhluk hidup yang beraneka ragam sehingga lebih mudah dikenali, dipelajari, dibandingkan, dan diketahui hubungan kekerabatannya secara konsisten di seluruh dunia.
+                    </p>
+                </div>
+
+                <!-- Takson & Binomial Nomenklatur -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-base">1. Urutan Tingkatan Takson</h3>
+                        <p class="text-xs text-slate-500">Semakin ke bawah: anggota makin sedikit, persamaan ciri makin banyak.</p>
+                        <ol class="space-y-1.5 text-sm font-medium text-slate-700">
+                            <li class="flex justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200"><span>1. Kingdom / Regnum</span><span class="text-xs text-slate-400">Kerajaan</span></li>
+                            <li class="flex justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200"><span>2. Filum / Divisi</span><span class="text-xs text-slate-400">Hewan / Tumbuhan</span></li>
+                            <li class="flex justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200"><span>3. Classis</span><span class="text-xs text-slate-400">Kelas</span></li>
+                            <li class="flex justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200"><span>4. Ordo</span><span class="text-xs text-slate-400">Bangsa</span></li>
+                            <li class="flex justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200"><span>5. Familia</span><span class="text-xs text-slate-400">Suku</span></li>
+                            <li class="flex justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200"><span>6. Genus</span><span class="text-xs text-slate-400">Marga</span></li>
+                            <li class="flex justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200"><span>7. Spesies</span><span class="text-xs text-slate-400">Jenis</span></li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                        <h3 class="font-bold text-slate-900 text-base">2. Aturan Binomial Nomenklatur</h3>
+                        <p class="text-xs text-slate-600">Dipelopori oleh <strong>Carolus Linnaeus</strong> (Bapak Taksonomi):</p>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-600 mt-1"></i><span>Terdiri atas <strong>2 kata</strong> bahasa Latin (kata ke-1: <em>Genus</em>, kata ke-2: penunjuk spesies).</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-600 mt-1"></i><span>Huruf pertama kata ke-1 ditulis <strong>kapital</strong>, huruf pertama kata ke-2 ditulis <strong>kecil</strong>.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-600 mt-1"></i><span>Dicetak <em>miring</em> atau <u>digarisbawahi terpisah</u> saat ditulis tangan.</span></li>
+                        </ul>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-xs space-y-1">
+                            <div class="font-bold text-slate-800">Contoh Benar:</div>
+                            <div>• Padi: <em>Oryza sativa</em></div>
+                            <div>• Jagung: <em>Zea mays</em></div>
+                            <div>• Harimau: <em>Panthera tigris</em></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Kingdom -->
+                <div class="space-y-3">
+                    <h3 class="font-bold text-slate-900 text-base">3. Sistem Klasifikasi Lima Kingdom</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 space-y-1">
+                            <div class="font-bold text-purple-900 text-sm">Monera</div>
+                            <p class="text-purple-800">Prokariotik (tanpa membran inti), uniseluler, mikroskopis. Contoh: bakteri.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-1">
+                            <div class="font-bold text-sky-900 text-sm">Protista</div>
+                            <p class="text-sky-800">Eukariotik, jaringan sederhana. Contoh: <em>Amoeba</em>, <em>Paramecium</em>, alga.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+                            <div class="font-bold text-amber-900 text-sm">Fungi</div>
+                            <p class="text-amber-800">Eukariotik, heterotrof, dinding sel kitin, berspora. Contoh: jamur tiram.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+                            <div class="font-bold text-emerald-900 text-sm">Plantae</div>
+                            <p class="text-emerald-800">Eukariotik, berklorofil (autotrof). Contoh: lumut, paku, tumbuhan berbiji.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+                            <div class="font-bold text-rose-900 text-sm">Animalia</div>
+                            <p class="text-rose-800">Eukariotik, heterotrof, multiseluler. Terdiri dari Avertebrata & Vertebrata.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. LABORATORIUM INTERAKTIF ==================== -->
+        <section id="lab" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-flask text-brand-600"></i> Laboratorium Interaktif: Kunci Dikotomi
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">Pilih salah satu spesimen di bawah ini, lalu telusuri langkah-langkah kunci dikotomi untuk mengidentifikasi kelompoknya.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <button type="button" id="spec-paus" onclick="selectSpecimen('paus')" class="spec-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 text-center transition-all">
+                        <div class="text-3xl mb-1">🐋</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800">Paus Biru</div>
+                    </button>
+                    <button type="button" id="spec-jamur" onclick="selectSpecimen('jamur')" class="spec-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 text-center transition-all">
+                        <div class="text-3xl mb-1">🍄</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800">Jamur Tiram</div>
+                    </button>
+                    <button type="button" id="spec-padi" onclick="selectSpecimen('padi')" class="spec-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 text-center transition-all">
+                        <div class="text-3xl mb-1">🌾</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800">Tanaman Padi</div>
+                    </button>
+                    <button type="button" id="spec-bakteri" onclick="selectSpecimen('bakteri')" class="spec-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 text-center transition-all">
+                        <div class="text-3xl mb-1">🦠</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800">Bakteri E. coli</div>
+                    </button>
+                </div>
+
+                <div id="lab-workspace" data-history="[]" class="bg-sky-50/70 border border-sky-200 rounded-2xl p-6">
+                    <p class="text-sm text-slate-600">Silakan pilih salah satu spesimen di atas untuk memulai penelusuran kunci dikotomi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. KUIS CEPAT ==================== -->
+        <section id="kuis" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 max-w-3xl mx-auto">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kuis Cepat Interaktif</h2>
+                        <p id="quiz-progress-text" class="text-xs text-slate-500">Soal 1 dari 5</p>
+                    </div>
+                    <span id="quiz-score-badge" class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">
+                        Skor: 0
+                    </span>
+                </div>
+                <div id="quiz-container" class="space-y-4">
+                    <!-- Kuis Cepat dirender oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. LATIHAN HOTS (20 SOAL) ==================== -->
+        <section id="hots" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Latihan Pemahaman Level 3–4 (20 Soal HOTS)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Lengkapi identitas siswa sebelum mulai mengerjakan atau mengaktifkan Mode Layar Penuh.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="btn-start-fullscreen-hots" onclick="startHOTSExamFullscreen()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-expand"></i> Mulai Layar Penuh
+                        </button>
+                        <button type="button" id="btn-toggle-pembahasan" onclick="toggleAllPembahasan()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-book-open"></i> <span>Tampilkan Semua Pembahasan</span>
+                        </button>
+                        <button type="button" onclick="resetHOTS()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-right"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Banner Mode Ujian Layar Penuh -->
+                <div id="hots-exam-banner" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-xs sm:text-sm text-rose-900 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-rose-600"></i>
+                        <span>Mode Ujian Layar Penuh Aktif — Jangan keluar dari layar penuh atau berpindah tab.</span>
+                    </div>
+                    <span id="hots-violation-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">
+                        Peringatan: 0
+                    </span>
+                </div>
+
+                <!-- Formulir Identitas Siswa -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                    <div class="sm:col-span-3">
+                        <label for="student-presensi" class="block text-xs font-semibold text-slate-700 mb-1">No. Presensi</label>
+                        <input type="number" id="student-presensi" min="1" placeholder="Contoh: 12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div class="sm:col-span-6">
+                        <label for="student-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+                        <input type="text" id="student-name" placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label for="student-class" class="block text-xs font-semibold text-slate-700 mb-1">Kelas</label>
+                        <select id="student-class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="7A">7A</option>
+                            <option value="7B">7B</option>
+                            <option value="7C">7C</option>
+                            <option value="7D">7D</option>
+                            <option value="7E">7E</option>
+                            <option value="7F">7F</option>
+                            <option value="7G">7G</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Soal -->
+            <div id="hots-container" class="space-y-6">
+                <!-- 20 Soal akan dirender oleh JavaScript -->
+            </div>
+
+            <!-- Tombol Submit & Hasil -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-bold text-slate-900">Selesai Mengerjakan?</h3>
+                    <p class="text-xs text-slate-500">Pastikan seluruh 20 soal telah dipilih sebelum memeriksa nilai.</p>
+                </div>
+                <button onclick="submitHOTS()" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-3 rounded-xl shadow-md transition-all active:scale-95">
+                    Periksa Jawaban & Lihat Pembahasan
+                </button>
+            </div>
+
+            <div id="hots-result" class="hidden rounded-2xl p-6 border text-center space-y-2">
+                <!-- Skor akhir tampil di sini -->
+            </div>
+
+            <!-- Toast Notifikasi -->
+            <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-xs sm:text-sm">
+                <i id="toast-icon" class="fa-solid fa-circle-check text-brand-400 text-lg"></i>
+                <span id="toast-message">Notifikasi</span>
+            </div>
+
+            <!-- Panel Rekap Nilai Khusus Guru (Terkunci PIN) -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-lock text-sky-600" id="teacher-lock-icon"></i> Rekap Nilai Guru (Akses Terbatas)
+                        </h3>
+                        <p class="text-xs text-slate-500">Nilai siswa tersimpan otomatis di perangkat ini dan hanya dapat diakses oleh Guru.</p>
+                    </div>
+                    <div id="teacher-actions" class="hidden flex flex-wrap gap-2">
+                        <button onclick="exportRekapCSV()" class="text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-lg transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-excel"></i> Unduh Rekap (.csv)
+                        </button>
+                        <button onclick="clearRekapNilai()" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash"></i> Hapus Rekap
+                        </button>
+                        <button onclick="lockTeacherPanel()" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-lock"></i> Kunci
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Layar Kunci PIN Guru -->
+                <div id="teacher-login-box" class="bg-sky-50/70 border border-sky-200 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <p class="text-sm font-bold text-sky-900"><i class="fa-solid fa-shield-halved mr-1.5"></i>Area Khusus Guru</p>
+                        <p class="text-xs text-sky-700 mt-0.5">Masukkan PIN Guru untuk membuka, mengunduh, atau mengelola rekap nilai siswa.</p>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <input type="password" id="teacher-pin-input" onkeypress="if(event.key==='Enter') unlockTeacherPanel()" placeholder="PIN Guru" class="w-full sm:w-40 px-3 py-2 rounded-lg border border-sky-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <button onclick="unlockTeacherPanel()" class="shrink-0 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors">
+                            Buka
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabel Rekap Nilai (Tersembunyi sampai Guru Login) -->
+                <div id="teacher-table-wrap" class="hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                <th class="py-2.5 px-3 font-semibold">No</th>
+                                <th class="py-2.5 px-3 font-semibold">Waktu</th>
+                                <th class="py-2.5 px-3 font-semibold text-center">No. Presensi</th>
+                                <th class="py-2.5 px-3 font-semibold">Nama Siswa</th>
+                                <th class="py-2.5 px-3 font-semibold">Kelas</th>
+                                <th class="py-2.5 px-3 font-semibold text-center">Benar</th>
+                                <th class="py-2.5 px-3 font-semibold text-center">Nilai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekap-tbody" class="divide-y divide-slate-100">
+                            <tr>
+                                <td colspan="7" class="py-6 text-center text-slate-400">Belum ada data nilai yang terekam.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© 2026 <strong>BioKlasifikasi</strong> — Media Pembelajaran Interaktif IPA.</p>
+            <p>Dapat digunakan secara offline dengan menyimpan file HTML ini.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. SISTEM NAVIGASI TAB ---
+        function switchTab(targetId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) targetEl.classList.add('active');
+            if (targetId === 'hots') {
+                const hc = document.getElementById('hots-container');
+                if (hc && hc.children.length === 0) renderHOTS();
+            }
+
+            // Update status tombol nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-target') === targetId) {
+                    btn.classList.add('bg-white', 'text-brand-700', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'bg-slate-100');
+                    // Mobile style override
+                    if (btn.parentElement.classList.contains('md:hidden')) {
+                        btn.classList.remove('bg-white', 'text-brand-700');
+                        btn.classList.add('bg-brand-600', 'text-white');
+                    }
+                } else {
+                    btn.classList.remove('bg-white', 'text-brand-700', 'shadow-sm', 'bg-brand-600', 'text-white');
+                    btn.classList.add('text-slate-600');
+                    if (btn.parentElement.classList.contains('md:hidden')) {
+                        btn.classList.add('bg-slate-100');
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 2. TOAST NOTIFICATION ---
+        let toastTimeout = null;
+        function showToast(msg, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = msg;
+            if (toastIcon) {
+                toastIcon.className = isSuccess
+                    ? 'fa-solid fa-circle-check text-brand-400 text-lg'
+                    : 'fa-solid fa-circle-exclamation text-amber-400 text-lg';
+            }
+
+            toast.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- LABORATORIUM KUNCI DIKOTOMI ---
+        const dichotomyTrees = {
+            paus: {
+                name: 'Paus Biru',
+                emoji: '🐋',
+                steps: [
+                    {
+                        question: '1. Apakah organisme ini memiliki tulang belakang (Vertebrata)?',
+                        choices: [
+                            { label: 'Ya, memiliki tulang belakang', nextStep: 1, note: 'Masuk kelompok Vertebrata.' },
+                            { label: 'Tidak memiliki tulang belakang', result: 'Kelompok Invertebrata (bukan Paus Biru).' }
+                        ]
+                    },
+                    {
+                        question: '2. Bagaimana cara bernapas dan menyusui anaknya?',
+                        choices: [
+                            { label: 'Bernapas dengan paru-paru dan memiliki kelenjar susu (menyusui)', result: 'Kelas Mamalia — Paus Biru termasuk mamalia laut berdarah panas yang bernapas dengan paru-paru dan menyusui anaknya.' },
+                            { label: 'Bernapas dengan insang dan bersisik', result: 'Kelas Pisces — Ikan bernapas dengan insang, berbeda dengan paus.' }
+                        ]
+                    }
+                ]
+            },
+            jamur: {
+                name: 'Jamur Tiram',
+                emoji: '🍄',
+                steps: [
+                    {
+                        question: '1. Apakah organisme ini memiliki klorofil untuk berfotosintesis sendiri?',
+                        choices: [
+                            { label: 'Ya, berklorofil (autotrof)', result: 'Kingdom Plantae — Tumbuhan hijau mampu membuat makanan sendiri.' },
+                            { label: 'Tidak berklorofil (heterotrof)', nextStep: 1, note: 'Bukan tumbuhan hijau; lanjutkan identifikasi.' }
+                        ]
+                    },
+                    {
+                        question: '2. Bagaimana struktur tubuh dan dinding selnya?',
+                        choices: [
+                            { label: 'Tubuh berspora/berhifa dengan dinding sel kitin', result: 'Kingdom Fungi — Jamur Tiram memperoleh nutrisi secara heterotrof dari bahan organik.' },
+                            { label: 'Uniseluler prokariotik tanpa membran inti', result: 'Kingdom Monera — Seperti bakteri.' }
+                        ]
+                    }
+                ]
+            },
+            padi: {
+                name: 'Tanaman Padi',
+                emoji: '🌾',
+                steps: [
+                    {
+                        question: '1. Bagaimana alat perkembangbiakan utama tumbuhan ini?',
+                        choices: [
+                            { label: 'Menghasilkan biji', nextStep: 1, note: 'Termasuk tumbuhan berbiji (Spermatophyta).' },
+                            { label: 'Menghasilkan spora (tanpa biji)', result: 'Kelompok Lumut (Bryophyta) atau Paku (Pteridophyta).' }
+                        ]
+                    },
+                    {
+                        question: '2. Bagaimana struktur bunga dan tulang daunnya?',
+                        choices: [
+                            { label: 'Berbunga dengan tulang daun sejajar dan akar serabut', result: 'Angiospermae (Monokotil) — Tanaman Padi termasuk tumbuhan berbiji tertutup berkeping satu.' },
+                            { label: 'Berbiji terbuka tanpa bunga (berstrobilus)', result: 'Gymnospermae — Seperti pinus atau pakis haji.' }
+                        ]
+                    }
+                ]
+            },
+            bakteri: {
+                name: 'Bakteri E. coli',
+                emoji: '🦠',
+                steps: [
+                    {
+                        question: '1. Apakah selnya memiliki membran inti sel (eukariotik) atau tidak (prokariotik)?',
+                        choices: [
+                            { label: 'Tidak memiliki membran inti sel (prokariotik), mikroskopis', result: 'Kingdom Monera — Bakteri Escherichia coli termasuk organisme prokariotik uniseluler.' },
+                            { label: 'Memiliki membran inti sel (eukariotik)', result: 'Bukan Monera — Termasuk Protista, Fungi, Plantae, atau Animalia.' }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let currentSpecimenKey = null;
+
+        function selectSpecimen(key) {
+            if (!dichotomyTrees[key]) return;
+            currentSpecimenKey = key;
+
+            document.querySelectorAll('.spec-btn').forEach(btn => {
+                btn.classList.remove('border-brand-600', 'bg-brand-50');
+                btn.classList.add('border-slate-200');
+            });
+            const activeBtn = document.getElementById(`spec-${key}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-slate-200');
+                activeBtn.classList.add('border-brand-600', 'bg-brand-50');
+            }
+
+            renderDichotomyStep(0, []);
+        }
+
+        function renderDichotomyStep(stepIndex, history) {
+            const ws = document.getElementById('lab-workspace');
+            const spec = dichotomyTrees[currentSpecimenKey];
+            if (!ws || !spec) return;
+
+            const step = spec.steps[stepIndex];
+            const historyHtml = history.length > 0
+                ? `<div class="space-y-1.5 text-xs text-slate-600 bg-white/80 p-3.5 rounded-xl border border-sky-200">
+                    <div class="font-bold text-slate-800">Jejak Penelusuran (${spec.emoji} ${spec.name}):</div>
+                    ${history.map((h, idx) => `<div>• Langkah ${idx + 1}: <span class="font-medium text-slate-900">${h}</span></div>`).join('')}
+                   </div>`
+                : '';
+
+            ws.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Spesimen Terpilih: ${spec.emoji} ${spec.name}</span>
+                        <span class="text-xs font-semibold text-slate-500">Langkah ${stepIndex + 1}</span>
+                    </div>
+                    ${historyHtml}
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <p class="font-bold text-slate-900 text-sm sm:text-base">${step.question}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${step.choices.map((ch, cIdx) => `
+                                <button type="button" onclick="chooseDichotomy(${stepIndex}, ${cIdx})" class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left text-xs sm:text-sm font-semibold text-slate-800 transition-all">
+                                    ${ch.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function chooseDichotomy(stepIndex, choiceIndex) {
+            const ws = document.getElementById('lab-workspace');
+            const spec = dichotomyTrees[currentSpecimenKey];
+            if (!ws || !spec) return;
+
+            const step = spec.steps[stepIndex];
+            const choice = step.choices[choiceIndex];
+            if (!choice) return;
+
+            const nextHistory = [
+                ...(ws.dataset.history ? JSON.parse(ws.dataset.history) : []),
+                choice.label
+            ];
+            ws.dataset.history = JSON.stringify(nextHistory);
+
+            if (typeof choice.nextStep === 'number' && spec.steps[choice.nextStep]) {
+                renderDichotomyStep(choice.nextStep, nextHistory);
+                if (choice.note) showToast(choice.note, true);
+            } else {
+                const isMatched = choice.result && choice.result.includes(spec.name.split(' ')[0]) || choice.result.includes('Kelas') || choice.result.includes('Kingdom') || choice.result.includes('Angiospermae');
+                ws.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="space-y-1.5 text-xs text-slate-600 bg-white/80 p-3.5 rounded-xl border border-sky-200">
+                            <div class="font-bold text-slate-800">Jejak Penelusuran (${spec.emoji} ${spec.name}):</div>
+                            ${nextHistory.map((h, idx) => `<div>• Langkah ${idx + 1}: <span class="font-medium text-slate-900">${h}</span></div>`).join('')}
+                        </div>
+                        <div class="p-5 rounded-xl border-2 ${isMatched ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-amber-50 border-amber-300 text-amber-950'} space-y-2">
+                            <div class="font-extrabold text-base">Hasil Identifikasi Kunci Dikotomi</div>
+                            <p class="text-xs sm:text-sm leading-relaxed">${choice.result}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="selectSpecimen('${currentSpecimenKey}')" class="text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-4 py-2 rounded-xl transition-colors">
+                                Coba Lagi Spesimen Ini
+                            </button>
+                            <button type="button" onclick="resetLab()" class="text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-xl transition-colors">
+                                Pilih Spesimen Lain
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function resetLab() {
+            currentSpecimenKey = null;
+            const ws = document.getElementById('lab-workspace');
+            if (ws) ws.dataset.history = '[]';
+            document.querySelectorAll('.spec-btn').forEach(btn => {
+                btn.classList.remove('border-brand-600', 'bg-brand-50');
+                btn.classList.add('border-slate-200');
+            });
+            if (ws) {
+                ws.innerHTML = `<p class="text-sm text-slate-600">Silakan pilih salah satu spesimen di atas untuk memulai penelusuran kunci dikotomi.</p>`;
+            }
+        }
+
+        // --- 3. UNDUH RINGKASAN MATERI (.TXT) ---
+        function downloadRingkasan() {
+            const content = [
+                'RINGKASAN MATERI: MENGAPA MAKHLUK HIDUP DIKELOMPOKKAN?',
+                'Penyusun: Siti Fatimah, S.Pd — Guru IPA MTsN 1 Kota Malang',
+                '============================================================',
+                '',
+                '1. TUJUAN & MANFAAT KLASIFIKASI',
+                'Klasifikasi adalah cara memilah dan mengelompokkan makhluk hidup berdasarkan persamaan dan perbedaan ciri.',
+                '- Mempermudah mengenali & mempelajari makhluk hidup yang beraneka ragam.',
+                '- Mengetahui hubungan kekerabatan antar organisme.',
+                '- Memberi nama ilmiah yang universal.',
+                '- Memudahkan pencarian manfaat pangan, obat, dan konservasi.',
+                '',
+                '2. URUTAN TINGKATAN TAKSON (UMUM KE KHUSUS)',
+                '1. Kingdom (Kerajaan)',
+                '2. Filum (Hewan) / Divisi (Tumbuhan)',
+                '3. Classis (Kelas)',
+                '4. Ordo (Bangsa)',
+                '5. Familia (Suku)',
+                '6. Genus (Marga)',
+                '7. Spesies (Jenis)',
+                '',
+                '3. ATURAN BINOMIAL NOMENKLATUR (Carolus Linnaeus)',
+                '- Terdiri dari 2 kata bahasa Latin (Genus + petunjuk spesies).',
+                '- Huruf pertama kata ke-1 kapital, huruf pertama kata ke-2 kecil.',
+                '- Dicetak miring (italic) atau digarisbawahi terpisah saat ditulis tangan.',
+                'Contoh: Oryza sativa (padi), Zea mays (jagung), Panthera tigris (harimau).',
+                '',
+                '4. SISTEM KLASIFIKASI 5 KINGDOM (Robert H. Whittaker)',
+                '- Monera   : Prokariotik, uniseluler (contoh: bakteri E. coli).',
+                '- Protista : Eukariotik sederhana (contoh: Amoeba, alga).',
+                '- Fungi    : Eukariotik, heterotrof, dinding sel kitin (contoh: jamur).',
+                '- Plantae  : Eukariotik, autotrof, dinding sel selulosa (contoh: lumut, paku, tumbuhan berbiji).',
+                '- Animalia : Eukariotik, heterotrof, multiseluler, bergerak aktif (Avertebrata & Vertebrata).'
+            ].join('\n');
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Ringkasan_Klasifikasi_Makhluk_Hidup.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Ringkasan materi (.txt) berhasil diunduh!');
+        }
+
+        // --- 6. 20 SOAL LATIHAN PEMAHAMAN LEVEL 3-4 (HOTS) ---
+        let isHOTSExamMode = false;
+        let hotsViolationCount = 0;
+
+        function startHOTSExamFullscreen() {
+            const presensiInput = document.getElementById('student-presensi');
+            const nameInput = document.getElementById('student-name');
+            const classInput = document.getElementById('student-class');
+            if (!presensiInput?.value.trim() || !nameInput?.value.trim() || !classInput?.value.trim()) {
+                showToast('Lengkapi No. Presensi, Nama Lengkap, dan Kelas (7A–7G) terlebih dahulu!', false);
+                if (presensiInput && !presensiInput.value.trim()) presensiInput.focus();
+                else if (nameInput && !nameInput.value.trim()) nameInput.focus();
+                else if (classInput) classInput.focus();
+                return;
+            }
+
+            isHOTSExamMode = true;
+            hotsViolationCount = 0;
+            const banner = document.getElementById('hots-exam-banner');
+            const badge = document.getElementById('hots-violation-badge');
+            const startBtn = document.getElementById('btn-start-fullscreen-hots');
+            if (banner) banner.classList.remove('hidden');
+            if (badge) badge.textContent = 'Peringatan: 0';
+            if (startBtn) startBtn.classList.add('hidden');
+
+            const docEl = document.documentElement;
+            if (docEl.requestFullscreen) {
+                docEl.requestFullscreen().catch(() => {});
+            } else if (docEl.webkitRequestFullscreen) {
+                docEl.webkitRequestFullscreen();
+            }
+
+            const firstCard = document.getElementById('hots-card-0');
+            if (firstCard) firstCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('Mode Layar Penuh aktif! Selamat mengerjakan.', true);
+        }
+
+        function stopHOTSExamFullscreen() {
+            isHOTSExamMode = false;
+            const banner = document.getElementById('hots-exam-banner');
+            const startBtn = document.getElementById('btn-start-fullscreen-hots');
+            if (banner) banner.classList.add('hidden');
+            if (startBtn) startBtn.classList.remove('hidden');
+
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        }
+
+        function recordHOTSExamViolation(reason) {
+            if (!isHOTSExamMode) return;
+            hotsViolationCount++;
+            const badge = document.getElementById('hots-violation-badge');
+            if (badge) badge.textContent = `Peringatan: ${hotsViolationCount}`;
+            showToast(`Peringatan (${hotsViolationCount}): ${reason} Tetap fokus pada soal!`, false);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && isHOTSExamMode) {
+                recordHOTSExamViolation('Terdeteksi berpindah tab/aplikasi.');
+            }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && isHOTSExamMode) {
+                recordHOTSExamViolation('Anda keluar dari mode layar penuh.');
+            }
+        });
+
+        const hotsQuestions = [
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Seorang siswa menemukan dua hewan di hutan: Hewan A (bernama ilmiah <em>Panthera tigris</em>) dan Hewan B (bernama ilmiah <em>Panthera leo</em>), serta Hewan C (<em>Felis catus</em>). Berdasarkan aturan penamaan ilmiah, pernyataan manakah yang paling tepat mengenai hubungan kekerabatan ketiganya?",
+                opts: [
+                    "Hewan A dan C memiliki kekerabatan paling dekat karena sama-sama mamalia.",
+                    "Hewan A dan B memiliki kekerabatan paling dekat karena berada dalam genus yang sama.",
+                    "Hewan B dan C memiliki spesies yang sama karena akhiran katanya mirip.",
+                    "Ketiga hewan tersebut berada dalam spesies yang sama tetapi berbeda kingdom."
+                ],
+                ans: 1,
+                pembahasan: "Kata pertama pada nama ilmiah menunjukkan Genus. Hewan A dan B sama-sama memiliki genus Panthera, sehingga kekerabatannya lebih dekat dibandingkan dengan Hewan C (genus Felis)."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Paus dan lumba-lumba hidup di lautan, memiliki tubuh ramping seperti torpedo, dan alat gerak berupa sirip. Namun, ahli taksonomi TIDAK memasukkannya ke dalam kelas ikan (Pisces), melainkan kelas Mamalia. Alasan ilmiah yang mendasari analisis tersebut adalah...",
+                opts: [
+                    "Ukuran tubuh paus jauh lebih besar daripada ikan pada umumnya.",
+                    "Klasifikasi filogenetik lebih mengutamakan ciri anatomi reproduksi dan pernapasan (paru-paru & menyusui) daripada kesamaan habitat.",
+                    "Paus memiliki sirip ekor horizontal yang tidak dimiliki oleh semua hewan air.",
+                    "Habitat air laut tidak dapat dijadikan dasar pengelompokan hewan bertulang belakang."
+                ],
+                ans: 1,
+                pembahasan: "Kesamaan bentuk tubuh paus dan ikan terjadi karena adaptasi lingkungan (konvergensi). Klasifikasi modern melihat ciri mendasar seperti kelenjar susu, berdarah panas, dan bernapas dengan paru-paru."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Perhatikan kunci determinasi sederhana berikut:<br>1a. Tidak bertulang belakang ... (Invertebrata)<br>1b. Bertulang belakang ... (2)<br>2a. Berdarah dingin, bernapas dengan insang ... (Pisces)<br>2b. Berdarah panas, bernapas dengan paru-paru ... (3)<br>3a. Tubuh ditutupi bulu ... (Aves)<br>3b. Tubuh ditutupi rambut ... (Mamalia)<br>Urutan kunci determinasi yang tepat untuk <strong>burung elang</strong> adalah...",
+                opts: ["1a – 2b – 3a", "1b – 2a – 3a", "1b – 2b – 3a", "1b – 2b – 3b"],
+                ans: 2,
+                pembahasan: "Burung elang bertulang belakang (1b), berdarah panas & bernapas dengan paru-paru (2b), serta tubuhnya ditutupi bulu (3a)."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Di kebun sekolah ditemukan organisme dengan ciri: tubuh berupa hifa (benang halus), dinding sel tersusun dari zat kitin, tidak memiliki klorofil, dan hidup menempel pada batang kayu lapuk. Jika ilmuwan zaman dulu memasukkannya ke dalam Kingdom Plantae, mengapa klasifikasi modern (Whittaker) memindahkannya ke Kingdom Fungi?",
+                opts: [
+                    "Karena organisme tersebut dapat berpindah tempat saat mencari makan.",
+                    "Karena tidak mampu melakukan fotosintesis (heterotrof) dan komposisi dinding selnya berbeda dari selulosa tumbuhan.",
+                    "Karena organisme tersebut bersifat prokariotik sehingga tidak memiliki membran inti.",
+                    "Karena hidupnya bergantung pada cahaya matahari langsung."
+                ],
+                ans: 1,
+                pembahasan: "Tumbuhan bersifat autotrof (berklorofil) dengan dinding sel selulosa. Jamur (Fungi) bersifat heterotrof dan dinding selnya terbuat dari kitin."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Saat seorang peneliti dari Indonesia menemukan spesies katak baru di Papua dan mempublikasikannya dalam jurnal internasional, ia wajib menggunakan sistem <em>Binomial Nomenklatur</em>. Tujuan utama penerapan aturan ini dalam komunikasi sains global adalah...",
+                opts: [
+                    "Agar nama ilmiah katak tersebut terdengar lebih rumit dan bergengsi.",
+                    "Menghindari kerancuan akibat perbedaan nama daerah atau bahasa di setiap negara.",
+                    "Memastikan katak tersebut tidak bisa diberi nama lokal oleh masyarakat setempat.",
+                    "Mengurangi jumlah spesies katak yang harus dihafalkan oleh pelajar."
+                ],
+                ans: 1,
+                pembahasan: "Nama ilmiah menggunakan bahasa Latin yang universal agar satu spesies hanya memiliki satu nama yang diakui secara internasional."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Perhatikan data perbandingan dua organisme mikroskopis: Organisme X memiliki dinding sel, tidak memiliki membran inti, berkembang biak membelah diri. Organisme Y memiliki membran inti, berflagel, dan dapat bergerak bebas di air tawar. Kesimpulan pengelompokan yang paling tepat adalah...",
+                opts: [
+                    "X termasuk Protista dan Y termasuk Monera.",
+                    "X termasuk Monera dan Y termasuk Protista.",
+                    "Keduanya termasuk Monera karena sama-sama mikroskopis.",
+                    "Keduanya termasuk Animalia karena berukuran sangat kecil."
+                ],
+                ans: 1,
+                pembahasan: "Organisme X tidak bermembran inti (prokariotik) sehingga masuk Monera. Organisme Y bermembran inti (eukariotik) sederhana sehingga masuk Protista."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Dalam sebuah ekosistem sawah terdapat: padi, rumput teki, belalang, katak, dan ular. Jika dikelompokkan berdasarkan <strong>kesamaan cara memperoleh makanan (autotrof vs heterotrof)</strong>, maka pengelompokan yang benar adalah...",
+                opts: [
+                    "Kelompok 1: Padi & Belalang; Kelompok 2: Katak & Ular",
+                    "Kelompok 1: Padi & Rumput teki; Kelompok 2: Belalang, Katak & Ular",
+                    "Kelompok 1: Belalang & Katak; Kelompok 2: Padi, Rumput teki & Ular",
+                    "Kelompok 1: Padi, Rumput teki & Belalang; Kelompok 2: Katak & Ular"
+                ],
+                ans: 1,
+                pembahasan: "Padi dan rumput teki adalah tumbuhan (autotrof/membuat makanan sendiri), sedangkan belalang, katak, dan ular adalah hewan (heterotrof)."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Semakin rendah tingkatan takson (dari Kingdom menuju Spesies), maka jumlah anggota dalam kelompok tersebut akan semakin sedikit. Mengapa hal ini selalu berbanding terbalik dengan jumlah persamaan ciri yang dimiliki anggotanya?",
+                opts: [
+                    "Karena kelompok spesies selalu hidup di habitat yang sempit dan terisolasi.",
+                    "Karena semakin spesifik tingkatan takson, kriteria pengelompokan semakin ketat sehingga hanya organisme yang sangat mirip yang dapat tergabung.",
+                    "Karena ilmuwan sengaja membatasi jumlah individu dalam satu spesies.",
+                    "Karena semakin tinggi tingkatan takson, organisme mengalami mutasi lebih cepat."
+                ],
+                ans: 1,
+                pembahasan: "Aturan taksonomi: semakin ke bawah (spesies), kriteria semakin spesifik -> anggota makin sedikit -> persamaan ciri makin banyak."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Seorang siswa menulis nama ilmiah jagung di buku catatannya dengan tulisan tangan sebagai berikut: <em>Zea Mays</em> (tanpa garis bawah). Koreksi yang paling tepat agar sesuai kaidah Binomial Nomenklatur adalah...",
+                opts: [
+                    "Menulisnya menjadi 'zea mays' dan digarisbawahi menyatu.",
+                    "Menulisnya menjadi 'Zea mays' dengan garis bawah terpisah pada masing-masing kata.",
+                    "Menulisnya menjadi 'ZEA MAYS' menggunakan huruf kapital seluruhnya.",
+                    "Menulisnya menjadi 'zea Mays' tanpa perlu digarisbawahi."
+                ],
+                ans: 1,
+                pembahasan: "Pada tulisan tangan, kata pertama huruf kapital (Zea), kata kedua huruf kecil (mays), dan kedua kata harus digarisbawahi secara terpisah."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Mengapa klasifikasi makhluk hidup yang dilakukan pada zaman dahulu (hanya berdasarkan manfaat seperti tanaman obat vs tanaman beracun) dianggap kurang akurat dibandingkan klasifikasi modern saat ini?",
+                opts: [
+                    "Karena klasifikasi manfaat tidak dapat membedakan makhluk hidup yang memiliki hubungan kekerabatan evolusioner secara objektif.",
+                    "Karena tanaman obat saat ini sudah tidak lagi digunakan dalam dunia medis.",
+                    "Karena jumlah spesies di bumi pada zaman dahulu lebih sedikit dibandingkan sekarang.",
+                    "Karena klasifikasi manfaat hanya berlaku untuk hewan laut."
+                ],
+                ans: 0,
+                pembahasan: "Klasifikasi artifisial (manfaat) bersifat subjektif dan tidak mencerminkan hubungan kekerabatan alami/genetik antar makhluk hidup."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Seorang siswa mengamati dua tanaman di halaman sekolah: tanaman A memiliki akar serabut, tulang daun sejajar, dan batang tidak bercabang; tanaman B memiliki akar tunggang, tulang daun menyirip, dan batang bercabang. Berdasarkan ciri tersebut, pasangan contoh yang tepat untuk tanaman A dan B secara berturut-turut adalah...",
+                opts: ["Mangga dan Jagung", "Jagung dan Mangga", "Kacang tanah dan Padi", "Mawar dan Kelapa"],
+                ans: 1,
+                pembahasan: "Tanaman A merupakan ciri tumbuhan Monokotil (contoh: jagung, padi, kelapa), sedangkan tanaman B merupakan ciri Dikotil (contoh: mangga, kacang tanah, mawar)."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Mengapa virus tidak dimasukkan ke dalam salah satu dari lima kingdom makhluk hidup (Monera, Protista, Fungi, Plantae, Animalia) oleh sebagian besar ilmuwan?",
+                opts: [
+                    "Karena ukuran virus terlalu kecil untuk diamati dengan mikroskop cahaya.",
+                    "Karena virus tidak tersusun atas sel (aseluler) dan hanya menunjukkan ciri kehidupan saat berada di dalam sel inang.",
+                    "Karena virus tidak memiliki materi genetik berupa DNA atau RNA.",
+                    "Karena semua virus hanya menyebabkan penyakit pada manusia."
+                ],
+                ans: 1,
+                pembahasan: "Salah satu syarat utama makhluk hidup adalah tersusun dari sel. Virus hanya tersusun atas protein dan materi genetik (DNA/RNA) tanpa struktur sel."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Perhatikan pernyataan pada kunci dikotomi tumbuhan berikut:<br>1a. Menghasilkan biji ... (2)<br>1b. Tidak menghasilkan biji (berspora) ... (3)<br>2a. Biji tertutup bakal buah (berbunga) ... Angiospermae<br>2b. Biji terbuka (berstrobilus) ... Gymnospermae<br>3a. Daun muda menggulung ... Pteridophyta<br>3b. Daun muda tidak menggulung ... Bryophyta<br>Jika siswa menemukan <strong>pohon pinus</strong>, maka jalur kunci dikotomi yang benar adalah...",
+                opts: ["1a – 2a", "1a – 2b", "1b – 3a", "1b – 3b"],
+                ans: 1,
+                pembahasan: "Pohon pinus merupakan tumbuhan berbiji terbuka yang memiliki alat perkembangbiakan berupa strobilus (1a – 2b, Gymnospermae)."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Dua organisme berbeda dimasukkan ke dalam satu <strong>spesies</strong> yang sama apabila memenuhi kriteria biologis utama, yaitu...",
+                opts: [
+                    "Hidup di habitat yang sama dan memakan jenis makanan yang serupa.",
+                    "Memiliki warna tubuh, ukuran, dan bentuk daun yang identik.",
+                    "Dapat kawin secara alami dan menghasilkan keturunan yang fertil (subur).",
+                    "Memiliki nama ilmiah dengan huruf awal yang sama."
+                ],
+                ans: 2,
+                pembahasan: "Definisi biologis spesies adalah kelompok organisme yang mampu melakukan perkawinan silang dan menghasilkan keturunan yang fertil (dapat bereproduksi kembali)."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Dalam sebuah pengamatan di laboratorium, siswa menemukan hewan bertubuh lunak, tidak bertulang belakang, dan memiliki cangkang pelindung seperti siput dan kerang. Hewan tersebut harus dikelompokkan ke dalam filum...",
+                opts: ["Arthropoda", "Annelida", "Mollusca", "Echinodermata"],
+                ans: 2,
+                pembahasan: "Filum Mollusca adalah kelompok hewan bertubuh lunak (seperti cumi-cumi, kerang, dan siput)."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Berdasarkan perkiraan ilmuwan pada tabel keanekaragaman hayati, Kingdom <strong>Monera</strong> dan <strong>Fungi</strong> memiliki persentase spesies teridentifikasi yang jauh lebih kecil dibandingkan Kingdom Plantae. Analisis alasan paling logis di balik fenomena tersebut adalah...",
+                opts: [
+                    "Anggota Monera dan Fungi tidak penting bagi ekosistem sehingga jarang diteliti.",
+                    "Banyak anggota Monera dan Fungi berukuran mikroskopis serta hidup di habitat tersembunyi/ekstrem sehingga sulit ditemukan dan diidentifikasi.",
+                    "Tumbuhan (Plantae) memiliki jumlah spesies paling banyak di Bumi.",
+                    "Monera dan Fungi hanya dapat hidup di daerah kutub."
+                ],
+                ans: 1,
+                pembahasan: "Organisme mikroskopis seperti bakteri (Monera) dan sebagian jamur (Fungi) memerlukan alat khusus dan sering berada di lingkungan yang sulit dijangkau."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Ciri makhluk hidup yang paling tepat untuk menjelaskan mengapa <strong>mobil</strong> tidak dikategorikan sebagai makhluk hidup meskipun dapat bergerak dan memerlukan bahan bakar adalah...",
+                opts: [
+                    "Mobil tidak memiliki warna alami seperti hewan dan tumbuhan.",
+                    "Mobil tidak memiliki seluruh karakteristik kehidupan seperti tersusun atas sel, tumbuh dan berkembang, bereproduksi, serta menanggapi rangsang secara mandiri.",
+                    "Mobil terbuat dari logam sehingga tidak dapat mengalami kerusakan.",
+                    "Mobil hanya dapat bergerak jika berada di jalan raya."
+                ],
+                ans: 1,
+                pembahasan: "Benda mati mungkin menunjukkan satu-dua kemiripan ciri (bergerak, butuh energi), tetapi makhluk hidup harus memiliki SEMUA karakteristik kehidupan."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Perhatikan tabel ciri hewan berikut:<br>• Hewan P: bernapas dengan paru-paru, kulit bersisik kering, bertelur.<br>• Hewan Q: bernapas dengan paru-paru dan kulit, kulit lembap, mengalami metamorfosis.<br>Berdasarkan data tersebut, pengelompokan yang benar adalah...",
+                opts: [
+                    "P = Amfibia, Q = Reptilia",
+                    "P = Reptilia, Q = Amfibia",
+                    "P = Pisces, Q = Amfibia",
+                    "P = Reptilia, Q = Mamalia"
+                ],
+                ans: 1,
+                pembahasan: "Kulit bersisik kering dan bernapas dengan paru-paru merupakan ciri Reptilia (P). Kulit lembap dan bermetamorfosis merupakan ciri Amfibia (Q)."
+            },
+            {
+                level: "Level 3 (Menerapkan)",
+                q: "Pada saat seorang siswa tanpa sengaja menyentuh panci panas, tangannya segera ditarik. Dalam karakteristik makhluk hidup, <em>suhu panas pada panci</em> berperan sebagai...",
+                opts: ["Respons", "Stimulus (rangsangan)", "Ekskresi", "Respirasi"],
+                ans: 1,
+                pembahasan: "Perubahan lingkungan internal atau eksternal yang memicu reaksi makhluk hidup disebut stimulus, sedangkan tindakan menarik tangan disebut respons."
+            },
+            {
+                level: "Level 4 (Menganalisis)",
+                q: "Mengapa kunci dikotomi yang baik harus selalu disusun menggunakan <strong>dua pernyataan yang saling berlawanan</strong> (misalnya: berkulit kering vs berkulit lembap) pada setiap nomornya?",
+                opts: [
+                    "Agar daftar kunci terlihat lebih panjang dan ilmiah.",
+                    "Agar setiap pengguna di seluruh dunia dapat memilih satu jalur yang tegas dan konsisten tanpa tumpang tindih atau membingungkan.",
+                    "Agar jumlah spesies yang dikelompokkan selalu berjumlah genap.",
+                    "Agar hanya dapat digunakan oleh ahli taksonomi berpengalaman."
+                ],
+                ans: 1,
+                pembahasan: "Ciri yang berlawanan (dikotomi) memastikan setiap spesimen hanya masuk ke satu cabang sehingga hasil identifikasi selalu konsisten dan akurat."
+            }
+        ];
+
+        let qIdx = 0, qScore = 0;
+
+        // Data Kuis Cepat Interaktif (5 soal)
+        const quickQuizData = [
+            {
+                q: "Cabang ilmu biologi yang mempelajari pengelompokan (klasifikasi) makhluk hidup disebut...",
+                opts: ["Ekologi", "Taksonomi", "Genetika", "Morfologi"],
+                ans: 1
+            },
+            {
+                q: "Urutan tingkatan takson dari yang tertinggi (paling umum) ke yang terendah (paling khusus) adalah...",
+                opts: [
+                    "Kingdom – Filum/Divisi – Kelas – Ordo – Famili – Genus – Spesies",
+                    "Kingdom – Kelas – Ordo – Filum – Famili – Genus – Spesies",
+                    "Spesies – Genus – Famili – Ordo – Kelas – Filum – Kingdom",
+                    "Kingdom – Filum – Ordo – Kelas – Famili – Spesies – Genus"
+                ],
+                ans: 0
+            },
+            {
+                q: "Penulisan nama ilmiah padi yang benar menurut aturan Binomial Nomenklatur adalah...",
+                opts: ["<em>oryza sativa</em>", "<em>Oryza Sativa</em>", "<em>Oryza sativa</em>", "ORYZA SATIVA"],
+                ans: 2
+            },
+            {
+                q: "Organisme prokariotik (tidak memiliki membran inti sel) dan uniseluler termasuk ke dalam kingdom...",
+                opts: ["Protista", "Fungi", "Monera", "Plantae"],
+                ans: 2
+            },
+            {
+                q: "Jamur (Fungi) tidak dikelompokkan ke dalam Kingdom Plantae karena jamur...",
+                opts: [
+                    "Tidak memiliki membran inti sel",
+                    "Tidak memiliki klorofil sehingga bersifat heterotrof",
+                    "Dapat berpindah tempat secara aktif",
+                    "Tersusun atas satu sel saja"
+                ],
+                ans: 1
+            }
+        ];
+
+        function renderQuickQuiz() {
+            const container = document.getElementById('quiz-container');
+            const progressEl = document.getElementById('quiz-progress-text');
+            const badgeEl = document.getElementById('quiz-score-badge');
+            if (!container) return;
+
+            if (progressEl) {
+                progressEl.textContent = `Soal ${Math.min(qIdx + 1, quickQuizData.length)} dari ${quickQuizData.length}`;
+            }
+            if (badgeEl) {
+                badgeEl.textContent = `Skor: ${qScore}`;
+            }
+
+            if (qIdx >= quickQuizData.length) {
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="text-5xl">🏆</div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">Kuis Selesai!</h3>
+                        <p class="text-slate-600">Skor akhir Anda: <strong class="text-brand-600 text-xl">${qScore} / ${quickQuizData.length * 20}</strong></p>
+                        <button onclick="qIdx=0; qScore=0; renderQuickQuiz();" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-2.5 rounded-xl transition-all">Main Lagi</button>
+                    </div>`;
+                return;
+            }
+
+            const item = quickQuizData[qIdx];
+            container.innerHTML = `
+                <h3 class="text-lg font-bold text-slate-900">${item.q}</h3>
+                <div class="grid grid-cols-1 gap-3">
+                    ${item.opts.map((opt, i) => `
+                        <button onclick="answerQuickQuiz(${i})" class="p-4 rounded-xl border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50 text-left text-sm font-medium text-slate-800 transition-all">
+                            <span class="inline-block w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold text-center leading-6 mr-2">${String.fromCharCode(65 + i)}</span>
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>`;
+        }
+
+        function answerQuickQuiz(choice) {
+            if (choice === quickQuizData[qIdx].ans) {
+                qScore += 20;
+                showToast('Jawaban Benar! +20 poin', true);
+            } else {
+                showToast('Kurang tepat, terus semangat!', false);
+            }
+            qIdx++;
+            setTimeout(renderQuickQuiz, 400);
+        }
+
+        function renderHOTS() {
+            const container = document.getElementById('hots-container');
+            container.innerHTML = hotsQuestions.map((item, idx) => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4" id="hots-card-${idx}">
+                    <div class="flex items-start justify-between gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-100">
+                            Soal ${idx + 1} • ${item.level}
+                        </span>
+                    </div>
+                    <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">${item.q}</p>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        ${item.opts.map((opt, oIdx) => `
+                            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
+                                <input type="radio" name="hots-q-${idx}" value="${oIdx}" class="mt-0.5 accent-brand-600">
+                                <span class="text-xs sm:text-sm text-slate-700"><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="hots-expl-${idx}" class="hidden mt-3 p-4 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitHOTS() {
+            const presensiInput = document.getElementById('student-presensi');
+            const nameInput = document.getElementById('student-name');
+            const classInput = document.getElementById('student-class');
+            const studentPresensi = presensiInput ? presensiInput.value.trim() : '';
+            const studentName = nameInput ? nameInput.value.trim() : '';
+            const studentClass = classInput ? classInput.value.trim() : '';
+
+            if (!studentPresensi || !studentName || !studentClass) {
+                showToast('Mohon lengkapi No. Presensi, Nama Lengkap, dan Kelas (7A–7G) terlebih dahulu!', false);
+                if (presensiInput && !studentPresensi) presensiInput.focus();
+                else if (nameInput && !studentName) nameInput.focus();
+                else if (classInput) classInput.focus();
+                return;
+            }
+
+            let correct = 0;
+            let unanswered = 0;
+
+            hotsQuestions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="hots-q-${idx}"]:checked`);
+                const explBox = document.getElementById(`hots-expl-${idx}`);
+                explBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+                if (!selected) {
+                    unanswered++;
+                    explBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+                    explBox.innerHTML = `<strong>Belum dijawab.</strong> Jawaban benar: <strong>${String.fromCharCode(65 + item.ans)}</strong>.<br>${item.pembahasan}`;
+                } else if (parseInt(selected.value, 10) === item.ans) {
+                    correct++;
+                    explBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                    explBox.innerHTML = `<strong><i class="fa-solid fa-circle-check mr-1"></i> Benar!</strong> ${item.pembahasan}`;
+                } else {
+                    explBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+                    explBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark mr-1"></i> Kurang tepat.</strong> Jawaban benar: <strong>${String.fromCharCode(65 + item.ans)}</strong>.<br>${item.pembahasan}`;
+                }
+            });
+
+            const score = correct * 5;
+            saveNilaiGuru(studentPresensi, studentName, studentClass, correct, score);
+
+            const resBox = document.getElementById('hots-result');
+            resBox.classList.remove('hidden', 'bg-brand-50', 'border-brand-300', 'bg-amber-50', 'border-amber-300');
+            if (score >= 70) {
+                resBox.classList.add('bg-brand-50', 'border-brand-300');
+            } else {
+                resBox.classList.add('bg-amber-50', 'border-amber-300');
+            }
+            resBox.innerHTML = `
+                <h3 class="text-2xl font-extrabold text-slate-900">Nilai Latihan HOTS Anda: <span class="text-brand-700">${score}</span> / 100</h3>
+                <p class="text-sm font-medium text-slate-700">Siswa: <strong>${studentName}</strong> • No. Presensi: <strong>${studentPresensi}</strong> • Kelas: <strong>${studentClass}</strong></p>
+                <p class="text-sm text-slate-600">Benar: <strong>${correct}</strong> soal &nbsp;|&nbsp; Salah/Kosong: <strong>${hotsQuestions.length - correct}</strong> soal ${unanswered > 0 ? `(${unanswered} belum dijawab)` : ''}.</p>
+                <p class="text-xs text-slate-500">Nilai telah direkam secara otomatis untuk Guru. Silakan gulir ke atas untuk membaca pembahasan setiap soal.</p>
+            `;
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            stopHOTSExamFullscreen();
+            showToast(`Penilaian selesai & direkam! Skor ${studentName}: ${score}/100`, true);
+        }
+
+        // --- 7. REKAM & REKAP NILAI GURU (LOCALSTORAGE + CSV + AKSES PIN) ---
+        const REKAP_STORAGE_KEY = 'bioklasifikasi_rekap_nilai_v1';
+        const TEACHER_PIN = 'guru123';
+        let isTeacherUnlocked = false;
+
+        function getRekapData() {
+            try {
+                const raw = localStorage.getItem(REKAP_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function updateTeacherPanelUI() {
+            const loginBox = document.getElementById('teacher-login-box');
+            const tableWrap = document.getElementById('teacher-table-wrap');
+            const actionsBox = document.getElementById('teacher-actions');
+            const lockIcon = document.getElementById('teacher-lock-icon');
+
+            if (isTeacherUnlocked) {
+                if (loginBox) loginBox.classList.add('hidden');
+                if (tableWrap) tableWrap.classList.remove('hidden');
+                if (actionsBox) actionsBox.classList.remove('hidden');
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-brand-600';
+                renderRekapTable();
+            } else {
+                if (loginBox) loginBox.classList.remove('hidden');
+                if (tableWrap) tableWrap.classList.add('hidden');
+                if (actionsBox) actionsBox.classList.add('hidden');
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock text-sky-600';
+            }
+        }
+
+        function unlockTeacherPanel() {
+            const pinInput = document.getElementById('teacher-pin-input');
+            const enteredPin = pinInput ? pinInput.value.trim() : '';
+            if (enteredPin === TEACHER_PIN) {
+                isTeacherUnlocked = true;
+                if (pinInput) pinInput.value = '';
+                updateTeacherPanelUI();
+                showToast('Akses Rekap Nilai Guru dibuka.', true);
+            } else {
+                showToast('PIN Guru salah! Silakan coba lagi.', false);
+            }
+        }
+
+        function lockTeacherPanel() {
+            isTeacherUnlocked = false;
+            updateTeacherPanelUI();
+            showToast('Panel Rekap Nilai Guru dikunci kembali.', true);
+        }
+
+        function saveNilaiGuru(presensi, nama, kelas, benar, nilai) {
+            const data = getRekapData();
+            const waktu = new Date().toLocaleString('id-ID', {
+                day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+            data.push({ waktu, presensi, nama, kelas, benar, nilai });
+            localStorage.setItem(REKAP_STORAGE_KEY, JSON.stringify(data));
+            if (isTeacherUnlocked) {
+                renderRekapTable();
+            }
+        }
+
+        function renderRekapTable() {
+            const tbody = document.getElementById('rekap-tbody');
+            if (!tbody) return;
+            const data = getRekapData();
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Belum ada data nilai yang terekam.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = data.map((row, i) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 text-slate-500">${i + 1}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${row.waktu}</td>
+                    <td class="py-2.5 px-3 text-center text-slate-700">${row.presensi || '-'}</td>
+                    <td class="py-2.5 px-3 font-medium text-slate-900">${row.nama}</td>
+                    <td class="py-2.5 px-3 text-slate-700">${row.kelas}</td>
+                    <td class="py-2.5 px-3 text-center text-slate-700">${row.benar}/${hotsQuestions.length}</td>
+                    <td class="py-2.5 px-3 text-center font-bold ${row.nilai >= 70 ? 'text-brand-700' : 'text-amber-600'}">${row.nilai}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportRekapCSV() {
+            if (!isTeacherUnlocked) {
+                showToast('Akses ditolak! Masukkan PIN Guru terlebih dahulu.', false);
+                return;
+            }
+            const data = getRekapData();
+            if (data.length === 0) {
+                showToast('Belum ada data nilai untuk diunduh.', false);
+                return;
+            }
+            let csv = 'No,Waktu,No. Presensi,Nama Siswa,Kelas,Benar,Nilai\n';
+            data.forEach((r, i) => {
+                csv += `${i + 1},"${r.waktu}","${r.presensi || ''}","${String(r.nama || '').replace(/"/g, '""')}","${String(r.kelas || '').replace(/"/g, '""')}",${r.benar},${r.nilai}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Rekap_Nilai_Klasifikasi_IPA.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File Rekap Nilai (.csv) berhasil diunduh!');
+        }
+
+        function clearRekapNilai() {
+            if (!isTeacherUnlocked) {
+                showToast('Akses ditolak! Masukkan PIN Guru terlebih dahulu.', false);
+                return;
+            }
+            localStorage.removeItem(REKAP_STORAGE_KEY);
+            renderRekapTable();
+            showToast('Seluruh rekap nilai telah dihapus.');
+        }
+
+        function resetHOTS() {
+            stopHOTSExamFullscreen();
+            const resBox = document.getElementById('hots-result');
+            if (resBox) resBox.classList.add('hidden');
+            isAllPembahasanShown = false;
+            const btn = document.getElementById('btn-toggle-pembahasan');
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-book-open"></i> <span>Tampilkan Semua Pembahasan</span>';
+            renderHOTS();
+            showToast('Seluruh soal latihan telah direset.');
+        }
+
+        let isAllPembahasanShown = false;
+        function toggleAllPembahasan() {
+            isAllPembahasanShown = !isAllPembahasanShown;
+            const btn = document.getElementById('btn-toggle-pembahasan');
+            hotsQuestions.forEach((item, idx) => {
+                const explBox = document.getElementById(`hots-expl-${idx}`);
+                if (!explBox) return;
+                if (isAllPembahasanShown) {
+                    explBox.classList.remove('hidden', 'bg-rose-50', 'border-rose-200', 'text-rose-900', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                    explBox.classList.add('bg-sky-50', 'border-sky-200', 'text-sky-900');
+                    explBox.innerHTML = `<strong><i class="fa-solid fa-lightbulb mr-1"></i> Kunci Jawaban: ${String.fromCharCode(65 + item.ans)}</strong><br>${item.pembahasan}`;
+                } else {
+                    explBox.classList.add('hidden');
+                }
+            });
+            if (btn) {
+                btn.innerHTML = isAllPembahasanShown
+                    ? '<i class="fa-solid fa-eye-slash"></i> <span>Sembunyikan Pembahasan</span>'
+                    : '<i class="fa-solid fa-book-open"></i> <span>Tampilkan Semua Pembahasan</span>';
+            }
+            showToast(isAllPembahasanShown ? 'Seluruh 20 pembahasan ditampilkan!' : 'Pembahasan disembunyikan.');
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            renderQuickQuiz();
+            renderHOTS();
+            updateTeacherPanelUI();
+            switchTab('pendahuluan');
+        };
+    </script>
+</body>
+</html>
